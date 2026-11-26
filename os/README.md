@@ -43,6 +43,16 @@ Open `index.html#commands`, or continue from installation checks. Nine guided se
 
 The formatting screen introduces disks, partitions, file systems, FAT and NTFS before the choice. NTFS supports the XP scenario; the DOS teaching route uses FAT16. Existing Weeks 6–8 progress remains compatible. Rebuild the offline file and publish all changed modules together.
 
+## Week 9 Linux security lab
+
+Open `index.html#week9`. Eight guided steps teach UNIX/Linux command fundamentals through a fictional Northbridge permissions review. Learners identify the shell/user, read scope, copy and rename evidence, write and remove disposable files, inspect owner/group/other modes, record an exposed baseline, repair and retest, and explain their comparison. Commands run against one cumulative virtual disk. A separate project-plan challenge and free-practice disk support extension.
+
+`linux-model.js` implements a bounded, deterministic shell with case-sensitive paths, owner/group/other mode bits and directory search checks. `audit-access` is explicitly a lab helper, not a Linux command or network scanner. Three fictional identities have genuinely calculated access. `linux-course.js` defines tasks and result checks; `linux-lab.js` renders the guide, terminal, decoder, hints, reference and report; `linux.css` preserves the existing theme shell. `week9.html` contains the two-hour tutor outline and references.
+
+Tails privacy/anonymity and Kali security-auditing purposes are distinguished. The simulation is not either distribution and its saved browser state is not amnesic. No real kernel, network, root escalation, ACLs, special bits, symlinks, mounts or recursive operations are implemented. Only documented command subsets run. Evidence is formative, not proof of actual OS demonstration.
+
+All current workspaces save and export with the existing progress file. Undo replays commands; reset affects only the selected Week 9 workspace. Older progress files are accepted. Regenerate offline HTML and both resource archives before publishing.
+
 ## EduTools publication
 
 This folder is published as https://edutools.uk/os/ by the Toolkit repository. The source application is maintained in https://github.com/sean-p-clohessy/riverside-os-lab. Refresh the whole os folder together when publishing a new version, including the generated offline HTML and lecture resources. Toolkit deploys its repository root; no domain or workflow change is required.
