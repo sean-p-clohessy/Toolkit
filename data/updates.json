@@ -1,6 +1,60 @@
 {
-  "generatedAt": "2026-11-26T21:31:14.868Z",
+  "generatedAt": "2026-11-29T20:30:18.320Z",
   "updates": [
+    {
+      "tool": "Riverside Service Desk",
+      "repository": "riverside-service-desk",
+      "type": "commit",
+      "summary": "Add openly licensed equipment photography to Week 10",
+      "url": "https://github.com/sean-p-clohessy/riverside-service-desk/commit/2fa23e7776a651a76ea42e80855f99e1a7cc588c",
+      "timestamp": "2026-11-29T14:55:44Z",
+      "author": "Sean Clohessy"
+    },
+    {
+      "tool": "Riverside Service Desk",
+      "repository": "riverside-service-desk",
+      "type": "commit",
+      "summary": "Place the mat label over the actual work surface",
+      "url": "https://github.com/sean-p-clohessy/riverside-service-desk/commit/c0dcee37898ef5c3aefa4677dcc9a8d7fa9dacb5",
+      "timestamp": "2026-11-29T14:32:39Z",
+      "author": "Sean Clohessy"
+    },
+    {
+      "tool": "Riverside Service Desk",
+      "repository": "riverside-service-desk",
+      "type": "commit",
+      "summary": "Expand Week 10 with photographed ESD kit and practical exercises",
+      "url": "https://github.com/sean-p-clohessy/riverside-service-desk/commit/564596040f396edc118390e1d8980138f57e5ad0",
+      "timestamp": "2026-11-29T14:31:10Z",
+      "author": "Sean Clohessy"
+    },
+    {
+      "tool": "Riverside Service Desk",
+      "repository": "riverside-service-desk",
+      "type": "commit",
+      "summary": "Show Week 10 decision progress in local profile controls",
+      "url": "https://github.com/sean-p-clohessy/riverside-service-desk/commit/0f43c3c23695f828b485fc7eaae589eb50ae8e7b",
+      "timestamp": "2026-11-29T14:14:56Z",
+      "author": "Sean Clohessy"
+    },
+    {
+      "tool": "Riverside Service Desk",
+      "repository": "riverside-service-desk",
+      "type": "commit",
+      "summary": "Keep short Week 10 evidence reports on one page",
+      "url": "https://github.com/sean-p-clohessy/riverside-service-desk/commit/a8189f4ecd9b001a0ab35a08b7f7e12f2996b50f",
+      "timestamp": "2026-11-29T14:14:29Z",
+      "author": "Sean Clohessy"
+    },
+    {
+      "tool": "Riverside Service Desk",
+      "repository": "riverside-service-desk",
+      "type": "commit",
+      "summary": "Add Week 10 safe working and ESD lesson",
+      "url": "https://github.com/sean-p-clohessy/riverside-service-desk/commit/2bbd16fb43caf1af8d1db9340c2d4aa4e284bb75",
+      "timestamp": "2026-11-29T14:11:08Z",
+      "author": "Sean Clohessy"
+    },
     {
       "tool": "CPD Finder",
       "repository": "CPD-Finder",
@@ -35,60 +89,6 @@
       "summary": "Add Riverside accessibility settings and diagram magnifier",
       "url": "https://github.com/sean-p-clohessy/riverside-service-desk/commit/edebaff21bc24280d721d75539f0fc4711ca9dea",
       "timestamp": "2026-11-12T15:09:40Z",
-      "author": "Sean Clohessy"
-    },
-    {
-      "tool": "Riverside Service Desk",
-      "repository": "riverside-service-desk",
-      "type": "commit",
-      "summary": "Add Week 8 peripherals lab and archive Week 7",
-      "url": "https://github.com/sean-p-clohessy/riverside-service-desk/commit/581803a9428f22c033c8f095f02014f5f1901fc0",
-      "timestamp": "2026-11-11T19:56:00Z",
-      "author": "Sean Clohessy"
-    },
-    {
-      "tool": "Riverside Service Desk",
-      "repository": "riverside-service-desk",
-      "type": "commit",
-      "summary": "Keep application synonyms distinct from unrelated words",
-      "url": "https://github.com/sean-p-clohessy/riverside-service-desk/commit/2714f1ff000f01589a8b57464639753f436de1d4",
-      "timestamp": "2026-11-05T09:02:16Z",
-      "author": "Sean Clohessy"
-    },
-    {
-      "tool": "Riverside Service Desk",
-      "repository": "riverside-service-desk",
-      "type": "commit",
-      "summary": "Make reasoning feedback explicit and accept natural learner explanations",
-      "url": "https://github.com/sean-p-clohessy/riverside-service-desk/commit/7144084cbd694da7a7d740d2867971f5e5b1c215",
-      "timestamp": "2026-11-05T09:00:31Z",
-      "author": "Sean Clohessy"
-    },
-    {
-      "tool": "Riverside Service Desk",
-      "repository": "riverside-service-desk",
-      "type": "commit",
-      "summary": "Add confirmed shift reset to startup profile chooser",
-      "url": "https://github.com/sean-p-clohessy/riverside-service-desk/commit/1a63d99c56398a499287cdccba2bae14c2ad16c5",
-      "timestamp": "2026-11-05T08:33:27Z",
-      "author": "Sean Clohessy"
-    },
-    {
-      "tool": "Riverside Service Desk",
-      "repository": "riverside-service-desk",
-      "type": "commit",
-      "summary": "Record public Pages deployment and learner isolation validation",
-      "url": "https://github.com/sean-p-clohessy/riverside-service-desk/commit/7bfa8ac3c412cfe9ba91c82136b9a10e6e68c947",
-      "timestamp": "2026-11-05T08:30:59Z",
-      "author": "Sean Clohessy"
-    },
-    {
-      "tool": "Riverside Service Desk",
-      "repository": "riverside-service-desk",
-      "type": "commit",
-      "summary": "Build Riverside learning service desk with local profiles and Pages deployment",
-      "url": "https://github.com/sean-p-clohessy/riverside-service-desk/commit/eb373e533e17d95b4797152199522ac849aec9cf",
-      "timestamp": "2026-11-05T08:27:08Z",
       "author": "Sean Clohessy"
     }
   ]
