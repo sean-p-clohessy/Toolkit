@@ -1,0 +1,97 @@
+/* Week 10: bounded, deterministic maintenance simulation. Never executes host commands. */
+'use strict';
+const MaintenanceModel=(()=>{
+ const L=typeof LinuxModel!=='undefined'?LinuxModel:require('./linux-model.js');
+ const target='/srv/team/rota.txt',expected='Northbridge support rota\nVersion: 09:45 approved\nMonday: Sam\nTuesday: Alex\n';
+ const docs=[
+ ['help','help [command]','List this small maintenance command set. man command shows the same teaching notes.'],
+ ['whoami','whoami','Show learner, the simulated operator.'],
+ ['id','id [learner|taylor|colleague|guest]','Inspect a fictional identity and group. Identity, authentication and authorisation are different.'],
+ ['cat','cat /brief.txt | cat /srv/team/rota.txt','Read the job brief or restored file. No real paths are accessed.'],
+ ['ls','ls [-l] [/srv/team/rota.txt]','Inspect the restored file and its owner/group/mode. This maintenance shell models only the named target.'],
+ ['journalctl','journalctl -u ssh | journalctl -u northbridge-web','Read supplied history followed by simulated new events for that service. Output is simplified.'],
+ ['usermod','sudo usermod -L taylor | sudo usermod --expiredate 1 taylor','-L locks password authentication only. Account expiry is a separate control. Here SSH is configured to check account expiry for both password and key logins. Real service policy can differ.'],
+ ['loginctl','loginctl user-status taylor | sudo loginctl terminate-user taylor','Inspect or terminate that user’s existing simulated sessions. Preventing future login does not by itself end a current session.'],
+ ['audit-login','audit-login taylor | audit-login colleague','LAB HELPER: record current password/key login decisions and active sessions. This is not a standard Linux command and makes no network connections.'],
+ ['apt','sudo apt update | apt list --upgradable | sudo apt install northbridge-web','update refreshes package information. install updates this one fictional package. In this model the service continues using its old executable until restart; actual package scripts may restart services automatically.'],
+ ['systemctl','systemctl status northbridge-web | sudo systemctl restart northbridge-web','Inspect or restart the fictional service. A running process alone does not prove that the application is healthy.'],
+ ['lab-health','lab-health','LAB HELPER: record active/installed versions, a sample request result and the modelled exposure. One request cannot prove complete security or availability.'],
+ ['lab-backup','lab-backup list | lab-backup inspect NAME | lab-backup create pre-update | lab-backup verify pre-update','LAB HELPER: inspect supplied recovery copies or capture and verify a service recovery point. Verification checks this model’s stored package/configuration, not a real backup medium.'],
+ ['lab-backup restore-config','lab-backup restore-config pre-update','LAB HELPER: restore only the saved service configuration, leaving the installed package version intact. Restart and retest afterwards.'],
+ ['lab-backup restore-file','lab-backup restore-file 0945 /srv/team/rota.txt','LAB HELPER: restore the named file’s CONTENTS from a supplied copy. Deliberately defaults to mode 644; inspect and repair permissions. This behaviour is specific to this teaching helper.'],
+ ['lab-fault','lab-fault config','LAB HELPER: introduce a reversible, fictional configuration error after a successful update. Use the recovery point to fix it, or Undo.'],
+ ['chmod','chmod 640 /srv/team/rota.txt','Change the restored file as its owner. Three octal digits and explicit symbolic u/g/o/a modes are supported.'],
+ ['audit-file','audit-file /srv/team/rota.txt','LAB HELPER: record content version and read/write access for owner, staff colleague and guest. It tests only this file and these identities.'],
+ ['clear','clear','Clear the visible transcript without deleting command history or evidence.']
+ ];
+ const briefs={
+ accounts:'NORTHBRIDGE / JOB 1 / AUTHORISED ACCOUNT REVIEW\nTaylor has left. Stop new password and key logins and end existing Taylor sessions. Keep colleague access working. Preserve historical records. All users and events are fictional. The model’s SSH service checks local account expiry for every new login.\n',
+ updates:'NORTHBRIDGE / JOB 2 / APPROVED MAINTENANCE WINDOW\nUpdate fictional northbridge-web from 1.4 to 1.5. Version 1.4 has an invented teaching fault; no real CVE or package is represented. Prepare and verify a recovery point first. Check the running version and a request after restart. Then practise recovering a deliberately introduced configuration fault without reverting the security update.\n',
+ recovery:'NORTHBRIDGE / JOB 3 / AUTHORISED FILE RECOVERY\nThe approved 09:45 rota was accidentally deleted at 10:00. Recover that version, keep colleague read access and deny guest access. Inspect backup contents and permissions. The newest backup was taken AFTER deletion. Other users and files are outside scope.\n'
+ };
+ function initial(job='accounts'){
+  if(!Object.hasOwn(briefs,job))job='accounts';
+  return {job,accounts:{taylor:{locked:false,expired:false,sessions:1},colleague:{locked:false,expired:false,sessions:1}},service:{installed:'1.4',running:'1.4',active:true,config:'valid',indexFresh:false},backup:null,file:null,
+   logs:{ssh:['SUPPLIED FICTIONAL HISTORY','08:55 taylor key login accepted; session opened','09:00 colleague password login accepted; session opened'],web:['SUPPLIED FICTIONAL HISTORY','09:00 northbridge-web started: version 1.4']},lines:[],events:[],last:'Ready. Read the task, then enter a command.'};
+ }
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ function login(s,u){const a=s.accounts[u];if(!a)throw Error('Use taylor or colleague.');return {password:!a.expired&&!a.locked,key:!a.expired,sessions:a.sessions,locked:a.locked,expired:a.expired};}
+ const health=s=>({installed:s.service.installed,running:s.service.running,active:s.service.active,config:s.service.config,request:s.service.active&&s.service.config==='valid',patched:s.service.active&&s.service.config==='valid'&&s.service.running==='1.5'});
+ const fileAudit=s=>({present:!!s.file,text:s.file?.text||'',mode:s.file?.mode??null,learner:{read:!!s.file&&!!(s.file.mode&0o400),write:!!s.file&&!!(s.file.mode&0o200)},colleague:{read:!!s.file&&!!(s.file.mode&0o040),write:!!s.file&&!!(s.file.mode&0o020)},guest:{read:!!s.file&&!!(s.file.mode&0o004),write:!!s.file&&!!(s.file.mode&0o002)}});
+ const copies={
+  '0830':{time:'08:30',text:'Northbridge support rota\nVersion: 08:30 draft\nMonday: Sam\nTuesday: Unassigned\n',mode:0o640},
+  '0945':{time:'09:45',text:expected,mode:0o640},
+  '1005':{time:'10:05',text:null,mode:null}
+ };
+ function tokens(raw){const out=[];let word='',q='',on=false;for(const c of raw){if(q){if(c===q)q='';else word+=c;on=true;}else if(c==='"'||c==="'"){q=c;on=true;}else if(/\s/.test(c)){if(on)out.push(word);word='';on=false;}else{word+=c;on=true;}}if(q)throw Error('Close the quotation mark.');if(on)out.push(word);return out;}
+ function command(s,raw){
+  raw=String(raw).trim().slice(0,240);if(!raw)return s;
+  const d={...s,accounts:clone(s.accounts),service:{...s.service},backup:s.backup?{...s.backup}:null,file:s.file?{...s.file}:null,logs:{ssh:[...s.logs.ssh],web:[...s.logs.web]}},e={raw,ok:false,kind:'',seq:s.events.length};let out='',cleared=false;
+  const must=(ok,msg)=>{if(!ok)throw Error(msg);};
+  const job=j=>must(d.job===j,'This command belongs to the '+j+' job. Select that job above; each has its own workspace.');
+  const log=(key,msg)=>d.logs[key].push('SIM '+String(d.events.length+1).padStart(3,'0')+' '+msg);
+  try{
+   must(!/[|;&`$<>\x00-\x08]/.test(raw),'Run one command at a time. Pipes, scripts and redirection are outside this maintenance shell.');
+   const a=tokens(raw);let elevated=false;if(a[0]==='sudo'){elevated=true;a.shift();}const cmd=a.shift();
+   const exact=(...v)=>a.length===v.length&&a.every((x,i)=>x===v[i]);
+   const admin=()=>must(elevated,'This changes system state. Use sudo for this approved operation; read the task first.');
+   const account=u=>{job('accounts');must(['taylor','colleague'].includes(u),'Use the named fictional account: taylor or colleague.');return d.accounts[u];};
+   e.kind=cmd;
+   if(['help','man'].includes(cmd)){must(!elevated&&a.length<=1,'Use help or man command.');const key=a[0],entry=docs.find(x=>x[0]===key);must(!key||entry,'No teaching manual for that name. Type help.');out=entry?entry.join('\n'):docs.map(x=>x[0].padEnd(21)+x[1]).join('\n');}
+   else if(cmd==='whoami'){must(exact()&&!elevated,'Use whoami.');out='learner (fictional delegated operator)';}
+   else if(cmd==='id'){must(!elevated&&a.length<=1,'Use id or id name.');const u=a[0]||'learner';must(['learner','taylor','colleague','guest'].includes(u),'Unknown fictional account.');out='user='+u+' group='+(u==='guest'?'visitors':'staff')+' (simulated)';e.user=u;}
+   else if(cmd==='cat'){must(!elevated&&a.length===1,'Use cat /brief.txt or cat '+target);if(a[0]==='/brief.txt'){out=briefs[d.job];e.kind='brief';}else{job('recovery');must(a[0]===target,'Only the named recovery target is modelled.');must(d.file,'No such file: '+target+'. Inspect the recovery copies.');must(d.file.mode&0o400,'Permission denied for file owner learner. Inspect ls -l.');out=d.file.text;e.kind='read-file';e.text=d.file.text;}}
+   else if(cmd==='ls'){job('recovery');must(!elevated&&(exact()||exact('/srv/team')||exact('-l',target)||exact(target)),'Use ls /srv/team or ls -l '+target);if(!d.file){if(exact()||exact('/srv/team'))out='(empty: rota.txt is missing)';else throw Error('No such file: '+target);}else out=a.includes('-l')?L.modeText({type:'file',mode:d.file.mode})+' learner staff rota.txt':'rota.txt';e.kind='list-file';e.long=a.includes('-l');}
+   else if(cmd==='journalctl'){must(!elevated&&a.length===2&&a[0]==='-u'&&['ssh','northbridge-web'].includes(a[1]),'Use journalctl -u ssh or journalctl -u northbridge-web.');job(a[1]==='ssh'?'accounts':'updates');e.kind='journal';e.unit=a[1];out=d.logs[a[1]==='ssh'?'ssh':'web'].join('\n');}
+   else if(cmd==='audit-login'){must(!elevated&&a.length===1,'Use audit-login name (lab helper).');account(a[0]);e.kind='login-test';e.user=a[0];e.result=login(d,a[0]);const r=e.result;out='LAB HELPER / '+a[0]+' / current policy\nNew password login: '+(r.password?'ALLOWED':'DENIED')+'\nNew key login: '+(r.key?'ALLOWED':'DENIED')+'\nExisting sessions: '+r.sessions+'\nPassword locked: '+r.locked+'; account expired: '+r.expired+'\nScope: this model’s SSH policy checks account expiry for both methods. Other services and tokens are not tested.';}
+   else if(cmd==='usermod'){job('accounts');admin();must(exact('-L','taylor')||exact('--lock','taylor')||exact('--expiredate','1','taylor'),'Approved options: sudo usermod -L taylor; sudo usermod --expiredate 1 taylor. Other accounts are outside this change.');if(a.length===2){d.accounts.taylor.locked=true;e.kind='lock';out='Taylor password locked. Key login and existing sessions are unchanged. Retest.';log('ssh','learner locked taylor password');}else{d.accounts.taylor.expired=true;e.kind='expire';out='Taylor account expired (day 1 after the Unix epoch). New logins are denied under this model’s policy; existing sessions are unchanged.';log('ssh','learner expired taylor account');}}
+   else if(cmd==='loginctl'){job('accounts');must(exact('user-status','taylor')||exact('terminate-user','taylor'),'Use loginctl user-status taylor or sudo loginctl terminate-user taylor.');if(a[0]==='user-status'){must(!elevated,'No sudo needed for this teaching status query.');out='taylor: '+d.accounts.taylor.sessions+' active simulated session(s)';e.kind='sessions';}else{admin();d.accounts.taylor.sessions=0;out='Taylor sessions terminated. This does not by itself prevent a new login.';e.kind='terminate';log('ssh','learner terminated taylor sessions');}}
+   else if(cmd==='apt'){job('updates');if(exact('update')){admin();d.service.indexFresh=true;e.kind='refresh-index';out='Package information refreshed from a fictional local catalogue. No packages installed.';}
+    else if(exact('list','--upgradable')){must(!elevated,'Use apt list --upgradable.');e.kind='list-updates';e.fresh=d.service.indexFresh;out=d.service.indexFresh?(d.service.installed==='1.4'?'northbridge-web 1.5 [upgradable from: 1.4]\nFictional security correction; no real package or CVE.':'No upgrade for the modelled package.'):'Package information is stale. Run sudo apt update, then inspect again.';}
+    else if(exact('install','northbridge-web')){admin();must(d.service.indexFresh,'Refresh package information first: sudo apt update.');e.kind='install';e.before=d.service.installed;d.service.installed='1.5';log('web','package northbridge-web 1.5 installed; process not restarted');out='Installed package: 1.5. This model’s package script does not restart the service. Check the running version.';}
+    else throw Error('Supported: apt update, apt list --upgradable, apt install northbridge-web.');}
+   else if(cmd==='systemctl'){job('updates');must(exact('status','northbridge-web')||exact('restart','northbridge-web'),'Use systemctl status northbridge-web or sudo systemctl restart northbridge-web.');if(a[0]==='status'){must(!elevated,'Use systemctl status northbridge-web.');e.kind='service-status';e.result=health(d);out='northbridge-web (fictional)\nState: '+(d.service.active?'active':'failed')+'\nInstalled: '+d.service.installed+'; running: '+(d.service.running||'none')+'\nConfiguration: '+d.service.config;}
+    else{admin();e.kind='restart';d.service.active=d.service.config==='valid';d.service.running=d.service.active?d.service.installed:null;e.failed=!d.service.active;log('web',d.service.active?'restart successful; running '+d.service.running:'start failed: invalid configuration');out=d.service.active?'Restart complete. Run lab-health to test a sample request.':'Service start failed: invalid configuration. Inspect journalctl -u northbridge-web and restore the saved configuration.';}}
+   else if(cmd==='lab-health'){job('updates');must(!elevated&&exact(),'Use lab-health (lab helper).');e.kind='health-test';e.result=health(d);const r=e.result;out='LAB HELPER / service health\nInstalled: '+r.installed+'; running: '+(r.running||'none')+'\nSample request: '+(r.request?'PASS':'FAIL')+'\nModelled correction active: '+(r.patched?'YES':'NO')+'\nA request can pass on an outdated service. This is one test, not proof of complete security.';}
+   else if(cmd==='lab-backup'){must(!elevated,'lab-backup is a teaching helper; do not prefix it with sudo.');
+    if(exact('list')){e.kind='backup-list';out=d.job==='updates'?(d.backup?'pre-update / installed '+d.backup.installed+' / config '+d.backup.config+' / verified '+d.backup.verified:'No recovery point. Create pre-update before changing the service.'):'SUPPLIED RECOVERY COPIES (same fictional day)\n0830 / 08:30 / earlier draft\n0945 / 09:45 / approved rota\n1005 / 10:05 / after accidental deletion\nInspect contents; the newest copy may not contain the file.';must(d.job!=='accounts','Backups belong to the updates and recovery jobs.');}
+    else if(exact('create','pre-update')){job('updates');must(!d.backup,'pre-update already exists. It is kept immutable so you cannot overwrite your rollback point.');d.backup={installed:d.service.installed,config:d.service.config,verified:false,seq:e.seq};e.kind='backup-create';out='Recovery point pre-update captured (package version and configuration only). Use lab-backup verify pre-update.';}
+    else if(exact('verify','pre-update')){job('updates');must(d.backup,'Create the recovery point first.');d.backup.verified=d.backup.config==='valid'&&['1.4','1.5'].includes(d.backup.installed);e.kind='backup-verify';e.result=clone(d.backup);out='LAB VERIFY: '+(d.backup.verified?'PASS':'FAIL')+' / stored package '+d.backup.installed+', configuration '+d.backup.config+'. This model checks stored state, not real media integrity.';}
+    else if(exact('restore-config','pre-update')){job('updates');must(d.backup?.verified,'Create and verify a recovery point first.');d.service.config=d.backup.config;e.kind='restore-config';log('web','configuration restored; installed package retained at '+d.service.installed);out='Saved configuration restored. Package version remains '+d.service.installed+'. Restart and test the service.';}
+    else if(a[0]==='inspect'&&a.length===2){job('recovery');const b=copies[a[1]];must(Object.hasOwn(copies,a[1]),'Use backup IDs 0830, 0945 or 1005.');e.kind='backup-inspect';e.id=a[1];out='COPY '+a[1]+' / '+b.time+'\n'+(b.text===null?'Target absent: backup was taken after deletion.':'Stored mode '+b.mode.toString(8)+'\n'+b.text);}
+    else if(a[0]==='restore-file'&&a.length===3){job('recovery');const b=copies[a[1]];must(Object.hasOwn(copies,a[1]),'Unknown copy: use 0830, 0945 or 1005.');must(a[2]===target,'Restore only the authorised target '+target);must(b.text!==null,'The target is absent from this copy. Nothing was restored; inspect an earlier copy.');d.file={text:b.text,mode:0o644,source:a[1]};e.kind='restore-file';e.id=a[1];out='Contents restored from '+a[1]+'. LAB HELPER DEFAULT: owner learner, group staff, mode 644. Stored permissions were NOT restored. Inspect and retest access.';}
+    else throw Error('Use help lab-backup, or see the worked sequence for this job.');}
+   else if(cmd==='lab-fault'){job('updates');must(!elevated&&exact('config'),'Use lab-fault config.');must(d.backup?.verified&&d.service.installed==='1.5'&&health(d).patched,'First verify a recovery point, update, restart and reach a healthy patched state.');d.service.config='invalid';e.kind='fault';out='LAB ONLY: configuration changed to an invalid value. The current process is still running; the next restart will reveal the fault. This is a separate simulated mistake, not a claim that the update is faulty.';log('web','teaching fault introduced into configuration');}
+   else if(cmd==='chmod'){job('recovery');must(!elevated&&a.length===2&&a[1]===target,'As file owner use chmod MODE '+target);must(d.file,'Restore the file first.');d.file.mode=L.newMode(d.file.mode,a[0]);e.kind='chmod';out='Mode changed to '+d.file.mode.toString(8)+'. Run audit-file to record the result.';}
+   else if(cmd==='audit-file'){job('recovery');must(!elevated&&exact(target),'Use audit-file '+target);e.kind='file-test';e.result=fileAudit(d);const r=e.result;out='LAB HELPER / '+target+'\nPresent: '+r.present+'; mode: '+(r.mode===null?'none':r.mode.toString(8))+'\n'+['learner','colleague','guest'].map(u=>u+': read '+(r[u].read?'ALLOWED':'DENIED')+', write '+(r[u].write?'ALLOWED':'DENIED')).join('\n')+'\nRead the contents too: access alone does not establish the right version.';}
+   else if(cmd==='clear'){must(!elevated&&exact(),'Use clear.');cleared=true;out='Transcript cleared; evidence remains saved.';}
+   else throw Error('Command not modelled: '+(cmd||'sudo')+'. Type help. Use the exact lower-case command from the example.');
+   e.ok=!e.failed;Object.assign(s,d);
+  }catch(err){out=err.message;e.ok=false;}
+  if(cleared)s.lines=[];else s.lines.push('learner@northbridge:~$ '+raw,out);
+  s.lines=s.lines.slice(-100);s.last=out;s.events.push(e);return s;
+ }
+ function replay(job,commands=[]){const s=initial(job);for(const raw of commands)command(s,raw);return s;}
+ return {initial,command,replay,login,health,fileAudit,docs,target,expected,copies,briefs};
+})();
+if(typeof module!=='undefined')module.exports=MaintenanceModel;
