@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T19:47:41.673Z",
+  "generatedAt": "2026-12-04T07:55:35.464Z",
   "updates": [
     {
       "tool": "CPD Finder",
@@ -65,15 +65,6 @@
       "author": "Sean Clohessy"
     },
     {
-      "tool": "CPD Finder",
-      "repository": "CPD-Finder",
-      "type": "commit",
-      "summary": "Publish daily collections automatically and extend ETF coverage with health checks",
-      "url": "https://github.com/sean-p-clohessy/CPD-Finder/commit/5f55a6e1cfaf849fda69fe695a6c1912af6b8d17",
-      "timestamp": "2026-11-26T13:55:45Z",
-      "author": "Sean Clohessy"
-    },
-    {
       "tool": "Riverside Service Desk",
       "repository": "riverside-service-desk",
       "type": "commit",
@@ -89,6 +80,15 @@
       "summary": "Keep collapsed navigation out of the keyboard path",
       "url": "https://github.com/sean-p-clohessy/riverside-service-desk/commit/4c7bc8baa8b8ea82b00c1cda400e05912c2dea0d",
       "timestamp": "2026-11-12T15:12:24Z",
+      "author": "Sean Clohessy"
+    },
+    {
+      "tool": "Riverside Service Desk",
+      "repository": "riverside-service-desk",
+      "type": "commit",
+      "summary": "Add Riverside accessibility settings and diagram magnifier",
+      "url": "https://github.com/sean-p-clohessy/riverside-service-desk/commit/edebaff21bc24280d721d75539f0fc4711ca9dea",
+      "timestamp": "2026-11-12T15:09:40Z",
       "author": "Sean Clohessy"
     }
   ]
