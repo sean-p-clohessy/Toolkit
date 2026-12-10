@@ -72,6 +72,17 @@ window.TOOLKIT_TOOLS = [
     cta: "Open tool"
   },
   {
+    id: "opportunity-finder",
+    title: "Opportunity Finder",
+    category: "Careers & Work Experience",
+    description: "Find local work experience leads by subject and the right contact route. Access is restricted during the pilot.",
+    url: "https://boston-opportunity-finder.seanpclohessy.chatgpt.site",
+    accent: "#fa71bd",
+    icon: "search",
+    tags: ["PRIVATE PILOT"],
+    cta: "Open finder"
+  },
+  {
     id: "evidence-please",
     title: "Evidence, Please",
     category: "Games & Training",
@@ -96,16 +107,5 @@ window.TOOLKIT_TOOLS = [
     tags: ["LIVE"],
     cta: "Play game",
     variant: "game"
-  },
-  {
-    id: "opportunity-finder",
-    title: "Opportunity Finder",
-    category: "Careers & Work Experience",
-    description: "Explore local work experience leads by subject, see what you could do and find the right contact route. Access is restricted during the pilot.",
-    url: "https://boston-opportunity-finder.seanpclohessy.chatgpt.site",
-    accent: "#fa71bd",
-    icon: "search",
-    tags: ["PRIVATE PILOT"],
-    cta: "Open finder"
   }
 ];

@@ -34,7 +34,7 @@ test('tool destinations, individual colours and new-tab hints are retained', () 
   assert.equal((f.grid.innerHTML.match(/class="tool-card/g) || []).length, 9);
   assert.equal((f.grid.innerHTML.match(/tool-card--game/g) || []).length, 2);
   assert.equal(f.context.window.TOOLKIT_TOOLS.find(tool => tool.id === 'riverside-service-desk').url, './itsupport/');
-  const finder = f.context.window.TOOLKIT_TOOLS.at(-1);
+  const finder = f.context.window.TOOLKIT_TOOLS[6];
   assert.equal(finder.id, 'opportunity-finder');
   assert.equal(finder.url, 'https://boston-opportunity-finder.seanpclohessy.chatgpt.site');
   assert.notEqual(finder.variant, 'game');
