@@ -31,14 +31,19 @@ function fixture(fetch) {
 test('tool destinations, individual colours and new-tab hints are retained', () => {
   const f = fixture();
   f.context.renderTools();
-  assert.equal((f.grid.innerHTML.match(/class="tool-card/g) || []).length, 8);
+  assert.equal((f.grid.innerHTML.match(/class="tool-card/g) || []).length, 9);
   assert.equal((f.grid.innerHTML.match(/tool-card--game/g) || []).length, 2);
   assert.equal(f.context.window.TOOLKIT_TOOLS.find(tool => tool.id === 'riverside-service-desk').url, './itsupport/');
+  const finder = f.context.window.TOOLKIT_TOOLS.at(-1);
+  assert.equal(finder.id, 'opportunity-finder');
+  assert.equal(finder.url, 'https://boston-opportunity-finder.seanpclohessy.chatgpt.site');
+  assert.notEqual(finder.variant, 'game');
+  assert.equal(finder.tags[0], 'PRIVATE PILOT');
   for (const tool of f.context.window.TOOLKIT_TOOLS) {
     assert.ok(f.grid.innerHTML.includes('href="' + tool.url + '"'));
     assert.ok(f.grid.innerHTML.includes('--tool-accent:' + tool.accent));
   }
-  assert.equal((f.grid.innerHTML.match(/opens in a new tab/g) || []).length, 8);
+  assert.equal((f.grid.innerHTML.match(/opens in a new tab/g) || []).length, 9);
 });
 test('successful feed renders updates and clears busy state', async () => {
   const f = fixture(async () => ({ ok: true, json: async () => ({ updates: [

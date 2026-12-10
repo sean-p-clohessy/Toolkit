@@ -32,7 +32,8 @@ function setupTaskPicker() {
     'assessment-record-builder': 'Create assessment records',
     'exam-booker': 'Prepare an exam request',
     'evidence-please': 'Practise checking evidence',
-    'riverside-service-desk': 'Practise IT support'
+    'riverside-service-desk': 'Practise IT support',
+    'opportunity-finder': 'Find work experience'
   };
   const tools = window.TOOLKIT_TOOLS;
   tools.forEach(tool => {
