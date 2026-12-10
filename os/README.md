@@ -57,6 +57,10 @@ All current workspaces save and export with the existing progress file. Undo rep
 
 The maintenance-model, maintenance-course and maintenance-lab scripts provide three isolated, replayable jobs with nine guided steps. No host commands or network requests execute. usermod, loginctl, apt and systemctl use a stated teaching subset; lab-* and audit-* are explicit custom helpers. Evidence is computed from simulated state, saved with earlier work and included in JSON/text reports. See week10.html for the two-hour teaching plan, source references and model boundaries.
 
+## Week 11 distributed systems
+
+Three original deterministic models support six guided steps and an independent transfer challenge. distributed-model.js computes results, distributed-course.js provides instruction/checks, and distributed-lab.js handles saved work and reports. No real network or VM operations occur. See week11.html for model assumptions, references, teaching notes and debrief. Imported results are recomputed from bounded configurations; learner explanations are never automatically graded.
+
 ## EduTools publication
 
 This folder is published as https://edutools.uk/os/ by the Toolkit repository. The source application is maintained in https://github.com/sean-p-clohessy/riverside-os-lab. Refresh the whole os folder together when publishing a new version, including the generated offline HTML and lecture resources. Toolkit deploys its repository root; no domain or workflow change is required.
