@@ -9,6 +9,52 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { storageOK = false; } }
   const e = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const page = document.body.dataset.page;
+  // Keep the original links usable without JS; create players only on request.
+  document.querySelectorAll('.lesson-body a[href]').forEach(link => {
+    let url;
+    try { url = new URL(link.href); } catch { return; }
+    const host = url.hostname.toLowerCase();
+    const youtubeHosts = ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtube-nocookie.com', 'www.youtube-nocookie.com'];
+    let id;
+    if (host === 'youtu.be') id = url.pathname.split('/')[1];
+    else if (youtubeHosts.includes(host)) {
+      if (url.pathname === '/watch') id = url.searchParams.get('v');
+      else if (/^\/(embed|shorts)\//.test(url.pathname)) id = url.pathname.split('/')[2];
+    }
+    if (!/^[\w-]{11}$/.test(id || '')) return;
+    const table = link.closest('table');
+    if (table && Array.from(table.rows).every(row => row.cells.length === 1 && row.cells[0].colSpan === 1)) table.classList.add('video-table');
+    const rawTime = url.searchParams.get('start') || url.searchParams.get('t') || new URLSearchParams(url.hash.slice(1)).get('t') || '';
+    let start = 0;
+    if (/^\d+$/.test(rawTime)) start = Number(rawTime);
+    else if (/^(?:\d+h)?(?:\d+m)?(?:\d+s)?$/.test(rawTime)) {
+      start = Number(rawTime.match(/(\d+)h/)?.[1] || 0) * 3600 + Number(rawTime.match(/(\d+)m/)?.[1] || 0) * 60 + Number(rawTime.match(/(\d+)s/)?.[1] || 0);
+    }
+    const originalTitle = link.textContent.trim().replace(/\s+/g, ' ');
+    const title = originalTitle && !/^https?:\/\//.test(originalTitle) ? originalTitle : 'Supporting lesson video';
+    const card = document.createElement('span');
+    card.className = 'video-card';
+    card.innerHTML = `<span class="video-stage"><button class="video-load" type="button" aria-label="${e('Load video: '+title)}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="video-shade"></span><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></svg></span><span class="video-prompt">Load video</span></button></span><span class="video-caption"><strong>${e(title)}</strong><a class="video-fallback" href="${e(link.href)}" target="_blank" rel="noopener noreferrer">Watch on YouTube<span class="sr-only">: ${e(title)} (opens in a new tab)</span></a></span><span class="video-note">Player loads when selected. Then press play to watch.</span>`;
+    card.querySelector('img').addEventListener('error', event => { event.currentTarget.hidden = true; });
+    card.querySelector('button').addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      const source = new URL('https://www.youtube-nocookie.com/embed/'+id);
+      source.searchParams.set('autoplay', '0');
+      source.searchParams.set('playsinline', '1');
+      source.searchParams.set('rel', '0');
+      if (start > 0 && Number.isSafeInteger(start)) source.searchParams.set('start', String(start));
+      frame.src = source.href;
+      frame.title = title+' — YouTube video';
+      frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.tabIndex = 0;
+      card.querySelector('.video-stage').replaceChildren(frame);
+      card.querySelector('.video-note').textContent = 'Use the player controls to watch. If playback is unavailable, use Watch on YouTube.';
+      frame.focus({preventScroll:true});
+    }, {once:true});
+    link.replaceWith(card);
+  });
   const review = document.querySelector('[data-complete]');
   if (page && review) {
     state.last = page; save();

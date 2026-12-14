@@ -20,6 +20,8 @@ Published past-paper mark schemes, examiner reports and the published athletics 
 
 ## Validation
 
+The 25 YouTube links across seven lessons become click-to-load video cards. Thumbnails load lazily; no player iframe is created until the learner selects a card. Players use YouTube's privacy-enhanced domain with autoplay disabled. Each card keeps the original YouTube link, and the original lesson links also work without JavaScript. Single-column Canvas video tables adapt to mobile widths. External video availability and embedding permissions remain controlled by their owners.
+
 Checked the selected-content scope and all generated local links, plus search, no-result recovery, lesson navigation, saved review state across reload, exam files and desktop/mobile overflow in the browser. No page runtime errors were observed. JavaScript syntax was checked with Node.
 
 To preview, serve the repository root and open `/sddp/`. To publish, commit the `sddp` folder to Toolkit's `main` branch; the existing Pages workflow includes it. No domain or workflow changes are needed.
