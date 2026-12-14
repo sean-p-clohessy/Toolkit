@@ -1,6 +1,15 @@
 {
-  "generatedAt": "2026-12-13T21:34:47.798Z",
+  "generatedAt": "2026-12-14T14:03:40.812Z",
   "updates": [
+    {
+      "tool": "CPD Finder",
+      "repository": "CPD-Finder",
+      "type": "commit",
+      "summary": "Change cron schedule to run weekly on Mondays",
+      "url": "https://github.com/sean-p-clohessy/CPD-Finder/commit/df17f0973cf0619ea79e552c4aad8e4cb92a6d87",
+      "timestamp": "2026-12-13T22:31:06Z",
+      "author": "Sean Clohessy"
+    },
     {
       "tool": "Riverside Service Desk",
       "repository": "riverside-service-desk",
@@ -80,15 +89,6 @@
       "summary": "Add Riverside accessibility settings and diagram magnifier",
       "url": "https://github.com/sean-p-clohessy/riverside-service-desk/commit/edebaff21bc24280d721d75539f0fc4711ca9dea",
       "timestamp": "2026-11-12T15:09:40Z",
-      "author": "Sean Clohessy"
-    },
-    {
-      "tool": "Riverside Service Desk",
-      "repository": "riverside-service-desk",
-      "type": "commit",
-      "summary": "Add Week 8 peripherals lab and archive Week 7",
-      "url": "https://github.com/sean-p-clohessy/riverside-service-desk/commit/581803a9428f22c033c8f095f02014f5f1901fc0",
-      "timestamp": "2026-11-11T19:56:00Z",
       "author": "Sean Clohessy"
     }
   ]
