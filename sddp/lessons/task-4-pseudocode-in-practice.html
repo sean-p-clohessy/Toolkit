@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Software Design and Development Project. Lessons, Python practice and exam preparation for BTEC Computing Unit 4."><meta name="theme-color" content="#07152e"><title>Task 4 - Pseudocode in Practice | EduTools</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css?v=1"><script src="../app.js?v=1" defer></script></head><body data-page="task-4-pseudocode-in-practice"><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="EduTools Toolkit home"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 8h32v9H27v21H17V17H6Z"/></svg><span>TOOLKIT</span></a><span class="header-divider"></span><a class="course-brand" href="../index.html">SDDP <span>Study hub</span></a><nav aria-label="Course navigation"><a href="../index.html#learn">Learn</a><a href="../index.html#practice">Practise</a><a href="../index.html#exam">Exam prep</a></nav></div></header><main class="wrap reader-layout" id="main"><aside class="reader-side"><a class="back-link" href="../index.html#week-2">Back to Week 2</a><p class="eyebrow">Week 2</p><h2>Flowchart &amp; Pseudocode</h2><nav aria-label="In this week"><a href="week-2-lesson-content-2.html">Flowchart &amp; Pseudocode</a><a href="task-1-flowchart-theory.html">Task 1 - Flowchart Theory</a><a href="task-2-flowcharts-in-practice.html">Task 2 - Flowcharts in Practice</a><a href="task-3-pseudocode-theory.html">Task 3 - Pseudocode Theory</a><a aria-current="page" href="task-4-pseudocode-in-practice.html">Task 4 - Pseudocode in Practice</a><a href="task-5-pseudocode-video-task.html">Task 5 - Pseudocode Video Task</a></nav></aside><div class="reading-column"><div class="article-heading"><p class="eyebrow">Coding practice</p><h1>Task 4 - Pseudocode in Practice</h1></div><article class="lesson-body">
+<p><span><span>Building upon Task 2, you should now create a page in your notebook called &#x27; Week 2 Pseudocode Practice&#x27; and place your pseudocode there. You are required to develop pseudocode for each of the below scenarios.</span></span></p>
+<h3><span>Scenario One – Grade Calculator</span></h3>
+<p><span>A university professor wishes to use a piece of software that allows them to input a numbered grade, and based on the grade entered, it will output a desired result, below is a list of the grade boundaries</span></p>
+<ul>
+<li><span>Less than 40% = fail</span></li>
+<li><span>Between (and including) 40% and 59% = 2.2</span></li>
+<li><span>Between </span><span>(and including) </span><span> 60% and 80% = 2.1</span></li>
+<li><span>Above 80% = First Class Honours</span>  </li>
+</ul>
+<p><span>Since the values are between 0% and 100% and do not contain string characters, they expect the program to handle it.</span></p>
+
+<h3><span>Scenario Two – Shape Calculator</span></h3>
+<p><span>Create the logic to calculate the volume of a cuboid. The program should take width, length, and depth as float values, the program will perform the calculation and store the answer in a variable, it will then output the answer.</span></p>
+<p><em>Note:  The inputs must be verified before the program proceeds to the next step, any incorrect or extreme outputs given must not break the program </em></p>
+
+<h3><span>Scenario Three – Enemy Spawner</span></h3>
+<p><span>Create the logic to handle the following:</span></p>
+<ul>
+<li><span>Four enemy controllers should spawn every 3 seconds providing there is no boss alive.</span></li>
+<li><span>The spawn locations will be randomised (between 10 and 30 metres) from the players current X and Y location.</span></li>
+<li><span>When at least 20 enemies have been defeated, a boss should spawn, no further enemies should spawn whilst the boss is alive.</span></li>
+<li><span>Once the boss is defeated, the enemies will continue to spawn again.</span>  </li>
+</ul>
+<p><em>Note: The X (left and right) and Y (forward and backward) float values are reference to a players co-ordinates in a 3D space, we ignore the Z value as this is for the vertical space. When dealing with left and right, we use minus operations for left and plus operations for right, then same logic applies to forward(plus) and backward(minus) </em></p>
+
+<h3><span>Scenario Four – Bubble sort</span></h3>
+<p><span>Create the logic for a bubble sort algorithm, that will sort a list of numbers (ascending) and output the values, below is the Python code to guide you.</span></p>
+
+<p><span># Python program for implementation of Bubble Sort </span></p>
+<p><strong><span>def</span></strong><span>bubbleSort(arr): </span></p>
+<p><span>n </span><strong><span>=</span></strong><span>len</span><span>(arr) </span></p>
+
+<p><span># Traverse through all array elements </span></p>
+<p><strong><span>for</span></strong><span>i </span><strong><span>in</span></strong><span>range</span><span>(n</span><strong><span>-</span></strong><span>1</span><span>): </span></p>
+<p><span># range(n) also work but outer loop will repeat one time more than needed. </span></p>
+
+<p><span># Last i elements are already in place </span></p>
+<p><strong><span>for</span></strong><span>j </span><strong><span>in</span></strong><span>range</span><span>(</span><span>0</span><span>, n</span><strong><span>-</span></strong><span>i</span><strong><span>-</span></strong><span>1</span><span>): </span></p>
+
+<p><span># traverse the array from 0 to n-i-1 </span></p>
+<p><span># Swap if the element found is greater </span></p>
+<p><span># than the next element </span></p>
+<p><strong><span>if</span></strong><span>arr[j] &gt; arr[j</span><strong><span>+</span></strong><span>1</span><span>] : </span></p>
+<p><span>arr[j], arr[j</span><strong><span>+</span></strong><span>1</span><span>] </span><strong><span>=</span></strong><span>arr[j</span><strong><span>+</span></strong><span>1</span><span>], arr[j] </span></p>
+
+<p><span># Driver code to test above </span></p>
+<p><span>arr </span><strong><span>=</span></strong><span>[</span><span>64</span><span>, </span><span>34</span><span>, </span><span>25</span><span>, </span><span>12</span><span>, </span><span>22</span><span>, </span><span>11</span><span>, </span><span>90</span><span>] </span></p>
+
+<p><span>bubbleSort(arr) </span></p>
+
+<p><span>print</span><span>(</span><span>&quot;Sorted array is:&quot;</span><span>) </span></p>
+<p><strong><span>for</span></strong><span>i </span><strong><span>in</span></strong><span>range</span><span>(</span><span>len</span><span>(arr)): </span></p>
+<p><span>print</span><span>(</span><span>&quot;%d&quot;</span><strong><span>%</span></strong><span>arr[i]), </span></p>
+
+<p><span>Source: </span><a href="https://www.geeksforgeeks.org/python-program-for-bubble-sort/" target="_blank" rel="noopener noreferrer"><span>https://www.geeksforgeeks.org/python-program-for-bubble-sort/</span></a></p>
+</article><div class="lesson-actions"><button class="button primary" data-complete="task-4-pseudocode-in-practice" aria-pressed="false">Mark as reviewed</button><span id="review-status" role="status">Saved in this browser</span><button class="quiet-button" data-print type="button">Print this page</button></div><nav class="pagination" aria-label="Page navigation"><a href="task-3-pseudocode-theory.html"><span>Previous</span>Task 3 - Pseudocode Theory</a><a href="task-5-pseudocode-video-task.html"><span>Next</span>Task 5 - Pseudocode Video Task</a></nav></div></main><footer class="wrap footer"><span><strong>EduTools / Toolkit</strong><br>Built in education. Built for education.</span><span>Software Design and Development Project<br>BTEC National Computing · Unit 4</span></footer></body></html>

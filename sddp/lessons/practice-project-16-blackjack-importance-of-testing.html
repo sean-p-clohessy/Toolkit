@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Software Design and Development Project. Lessons, Python practice and exam preparation for BTEC Computing Unit 4."><meta name="theme-color" content="#07152e"><title>Practice Project 16 - BlackJack, Importance of Testing | EduTools</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css?v=1"><script src="../app.js?v=1" defer></script></head><body data-page="practice-project-16-blackjack-importance-of-testing"><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="EduTools Toolkit home"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 8h32v9H27v21H17V17H6Z"/></svg><span>TOOLKIT</span></a><span class="header-divider"></span><a class="course-brand" href="../index.html">SDDP <span>Study hub</span></a><nav aria-label="Course navigation"><a href="../index.html#learn">Learn</a><a href="../index.html#practice">Practise</a><a href="../index.html#exam">Exam prep</a></nav></div></header><main class="wrap reader-layout" id="main"><aside class="reader-side"><a class="back-link" href="../index.html#week-9">Back to Week 9</a><p class="eyebrow">Week 9</p><h2>Testing &amp; Evaluation</h2><nav aria-label="In this week"><a href="week-9-lesson-content-2.html">Testing &amp; Evaluation</a><a href="design-concepts-evaluation-material.html">Design Concepts - Evaluation Material</a><a href="testing-task.html">Testing Task</a><a aria-current="page" href="practice-project-16-blackjack-importance-of-testing.html">Practice Project 16 - BlackJack, Importance of Testing</a></nav></aside><div class="reading-column"><div class="article-heading"><p class="eyebrow">Coding practice</p><h1>Practice Project 16 - BlackJack, Importance of Testing</h1></div><article class="lesson-body">
+<p><em>Note: Ensure code quality and validation/verification are consistently used within your project  </em></p>
+
+<p><span>Scenario </span></p>
+<p><span>Twenty-One is a card game where the player attempts to get as close to the value of 21 as they can without going over. The rules are as follows:</span></p>
+<ol>
+<li><span>A shuffled deck of cards is placed faced down.</span></li>
+<li><span>The player initially draws two cards from the top of the pile.</span></li>
+<li><span>If the initial cards are a suit and ace, then this gives a count of 21 and is a “blackjack”</span></li>
+<li><span>The player can choose to hit or stick.</span></li>
+<li><span>If the player hits, then they draw one card from the deck and add the total.</span></li>
+<li><span>If the player sticks, then that is the end of the round ( the player can only stick if the sum of cards in their hand are 15 or above).</span></li>
+<li><span>If the sum of all cards are greater than 21 then the player is bust</span></li>
+</ol>
+
+<p><span>There are 52 cards in a deck (four of each suit)</span></p>
+<ul>
+<li><span>A Jack, Queen, King is worth 10 points.</span></li>
+<li><span>An ace can be either 1 or 11.</span></li>
+<li><span>All other cards are worth their face value</span></li>
+</ul>
+
+<p><span>Task </span></p>
+<p><span>Create a Python application that implements this card game for a single user (no need to implement dealer logic).</span></p>
+<p><span><em>Guidance </em></span></p>
+<ul>
+<li><span>Functions should be used.</span></li>
+<li><span>The suit (hearts, spades, clubs, diamonds) have no relevance to the calculation.</span></li>
+<li><span>For simplicity, any data structures used for the deck of cards, you may store globally as several functions will access them. However, you should endeavor to improve this.</span></li>
+<li><span>The calculations should be straight forward but watch out for the ace.</span></li>
+</ul>
+<p><strong><span>Test the calculations to ensure complete accuracy.</span></strong></p>
+<p><span>Example test cases:</span></p>
+<p><span>                Ace + suit = 21 “blackjack”</span></p>
+<p><span>                Ace + ace = 12 or 2</span></p>
+<p><span>                2 + 5 + 10 + ace = 18 (user would not count ace as 11 otherwise it is bust)</span></p>
+<p><span>                7 + ace = 18 or 8 (user could choose to stick and accept 18 or hit, at which point the next card         would determine what they count the ace as i.e., if the next card is 3 then the player would             naturally assume ace = 11 so to score 21 rather than ace = 1 which would make the score 11)</span></p>
+
+</article><div class="lesson-actions"><button class="button primary" data-complete="practice-project-16-blackjack-importance-of-testing" aria-pressed="false">Mark as reviewed</button><span id="review-status" role="status">Saved in this browser</span><button class="quiet-button" data-print type="button">Print this page</button></div><nav class="pagination" aria-label="Page navigation"><a href="testing-task.html"><span>Previous</span>Testing Task</a><a href="week-10-lesson-content.html"><span>Next</span>Program One - Athletics Academy</a></nav></div></main><footer class="wrap footer"><span><strong>EduTools / Toolkit</strong><br>Built in education. Built for education.</span><span>Software Design and Development Project<br>BTEC National Computing · Unit 4</span></footer></body></html>

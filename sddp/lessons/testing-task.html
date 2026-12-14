@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Software Design and Development Project. Lessons, Python practice and exam preparation for BTEC Computing Unit 4."><meta name="theme-color" content="#07152e"><title>Testing Task | EduTools</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css?v=1"><script src="../app.js?v=1" defer></script></head><body data-page="testing-task"><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="EduTools Toolkit home"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 8h32v9H27v21H17V17H6Z"/></svg><span>TOOLKIT</span></a><span class="header-divider"></span><a class="course-brand" href="../index.html">SDDP <span>Study hub</span></a><nav aria-label="Course navigation"><a href="../index.html#learn">Learn</a><a href="../index.html#practice">Practise</a><a href="../index.html#exam">Exam prep</a></nav></div></header><main class="wrap reader-layout" id="main"><aside class="reader-side"><a class="back-link" href="../index.html#week-9">Back to Week 9</a><p class="eyebrow">Week 9</p><h2>Testing &amp; Evaluation</h2><nav aria-label="In this week"><a href="week-9-lesson-content-2.html">Testing &amp; Evaluation</a><a href="design-concepts-evaluation-material.html">Design Concepts - Evaluation Material</a><a aria-current="page" href="testing-task.html">Testing Task</a><a href="practice-project-16-blackjack-importance-of-testing.html">Practice Project 16 - BlackJack, Importance of Testing</a></nav></aside><div class="reading-column"><div class="article-heading"><p class="eyebrow">Coding practice</p><h1>Testing Task</h1></div><article class="lesson-body">
+<p><span>The following code below is to be used for the purpose of testing. Create a test log which adequately tests the program.</span></p>
+
+<p><span>def get_int_input(input_message):</span></p>
+<p><span>    while(True):</span></p>
+<p><span>        raw_value = input(f&quot;{input_message}\n&quot;)</span></p>
+<p><span>        try:</span></p>
+<p><span>            integer_value = int(raw_value)</span></p>
+<p><span>            break</span></p>
+<p><span>        except ValueError:</span></p>
+<p><span>            print(f&quot;Type Error. {raw_value} cannot be converted to int&quot;)</span></p>
+<p><span>        except:</span></p>
+<p><span>            print(&quot;Unknown Error&quot;)</span></p>
+<p><span>    return integer_value</span></p>
+
+<p><span>def range_validation(value, lower_boundary, upper_boundary):</span></p>
+<p><span>    if value &gt;= lower_boundary and value &lt;= upper_boundary:</span></p>
+<p><span>        return True</span></p>
+<p><span>    elif value &lt; lower_boundary:</span></p>
+<p><span>        print(f&quot;Value of {value} is lower than the lower boundary of {lower_boundary}&quot;)</span></p>
+<p><span>        return False</span></p>
+<p><span>    elif value &gt; upper_boundary:</span></p>
+<p><span>        print(f&quot;Value of {value} is greater than the upper boundary of {upper_boundary}&quot;)</span></p>
+<p><span>        return False</span></p>
+
+<p><span>is_range_valid = False</span></p>
+
+<p><span>while not is_range_valid:</span></p>
+<p><span>    age = get_int_input(&quot;Please enter your age&quot;)</span></p>
+<p><span>    is_range_valid = range_validation(age, 0, 150)</span></p>
+<p><span>    if is_range_valid:</span></p>
+<p><span>        pension_age = 65</span></p>
+<p><span>        if age &gt;= pension_age:</span></p>
+<p><span>            print(f&quot;Your age of {age} is eligible for pension&quot;)</span></p>
+<p><span>        elif age &lt; pension_age:</span></p>
+<p><span>            print(f&quot;Your age of {age} is not eligible for pension&quot;)</span></p>
+<p><span>        else:</span></p>
+<p><span>            print(&quot;Unknown Error&quot;)</span></p>
+</article><div class="lesson-actions"><button class="button primary" data-complete="testing-task" aria-pressed="false">Mark as reviewed</button><span id="review-status" role="status">Saved in this browser</span><button class="quiet-button" data-print type="button">Print this page</button></div><nav class="pagination" aria-label="Page navigation"><a href="design-concepts-evaluation-material.html"><span>Previous</span>Design Concepts - Evaluation Material</a><a href="practice-project-16-blackjack-importance-of-testing.html"><span>Next</span>Practice Project 16 - BlackJack, Importance of Testing</a></nav></div></main><footer class="wrap footer"><span><strong>EduTools / Toolkit</strong><br>Built in education. Built for education.</span><span>Software Design and Development Project<br>BTEC National Computing · Unit 4</span></footer></body></html>

@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Software Design and Development Project. Lessons, Python practice and exam preparation for BTEC Computing Unit 4."><meta name="theme-color" content="#07152e"><title>Pro Practice - Project 1 - Taxi Troubles | EduTools</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css?v=1"><script src="../app.js?v=1" defer></script></head><body data-page="pro-practice-project-1-taxi-troubles"><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="EduTools Toolkit home"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 8h32v9H27v21H17V17H6Z"/></svg><span>TOOLKIT</span></a><span class="header-divider"></span><a class="course-brand" href="../index.html">SDDP <span>Study hub</span></a><nav aria-label="Course navigation"><a href="../index.html#learn">Learn</a><a href="../index.html#practice">Practise</a><a href="../index.html#exam">Exam prep</a></nav></div></header><main class="wrap reader-layout" id="main"><aside class="reader-side"><a class="back-link" href="../index.html#week-7">Back to Week 7</a><p class="eyebrow">Week 7</p><h2>Data Structures</h2><nav aria-label="In this week"><a href="week-7-lesson-content-2.html">Data Structures</a><a href="practice-project-13-health-calculator.html">Practice Project 13 - Health Calculator</a><a href="practice-project-14-bank-teller-machine.html">Practice Project 14 - Bank Teller Machine</a><a href="practice-project-15-word-occurrences.html">Practice Project 15 - Word Occurrences</a><a aria-current="page" href="pro-practice-project-1-taxi-troubles.html">Pro Practice - Project 1 - Taxi Troubles</a><a href="pro-practice-project-2-hashtag-generator.html">Pro Practice - Project 2 - Hashtag Generator</a><a href="pro-practice-project-3-a-load-of-cobble.html">Pro Practice - Project 3 - A load of cobble</a><a href="pro-practice-project-4-next-bigger-number.html">Pro Practice - Project 4 - Next Bigger Number</a></nav></aside><div class="reading-column"><div class="article-heading"><p class="eyebrow">Coding practice</p><h1>Pro Practice - Project 1 - Taxi Troubles</h1></div><article class="lesson-body">
+<p><em>Note: Ensure code quality and validation/verification are consistently used within your project  </em></p>
+
+<p>You need to make a program that can handle an amount of requests from taxi customers. They will inform you of the times they want to be picked up, and dropped off, in the form of integers. A taxi is available to handle a new customer 1 time unit after is has dropped off a previous customer. </p>
+
+<p><span>Create a Python script which identifies the <strong>minimum</strong> amount of taxis required to service all requests, returning that number from the function. </span></p>
+
+<h4><strong>Constraints:</strong></h4>
+<ul>
+<li><strong>N </strong>is the number of customers requests
+<ul>
+<li>N is an integer in the range [1, 100k]</li>
+</ul>
+</li>
+<li>All times will be integers, in the range [1,10k]</li>
+<li><strong>PU </strong>is the time of pickup</li>
+<li><strong>DO </strong>is the time of dropoff</li>
+<li>The list provided to you is <strong>not</strong> sorted</li>
+</ul>
+
+<h4><strong>Examples:</strong></h4>
+<p><strong>requests = [(1,4), (2,6)] </strong># Two customers, overlapping schedule</p>
+<p><strong>min_num_taxis(requests) </strong># this would return 2, because the times overlap.</p>
+
+<p><strong>requests = [(1,4), (5,9)] </strong># Two customers, no overlap schedule</p>
+<p><strong>min_num_taxis(requests) </strong># this would return 1, because the times do not overlap.</p>
+
+<h4>Some additional tests are provided below, which your program must pass:</h4>
+<p><strong>requests = [(1,4)] </strong># One request, one taxi</p>
+<p><strong>requests = [(1,4), (5,9)] </strong># Two customers, one taxi</p>
+<p><strong>requests = [(1,4), (2,9), (3,6)] </strong># Three customers, three taxis</p>
+<p><strong>requests = [(1,4), (2,9), (3,6), (5,8)] </strong># Four customers, three taxis</p>
+
+
+
+
+</article><div class="lesson-actions"><button class="button primary" data-complete="pro-practice-project-1-taxi-troubles" aria-pressed="false">Mark as reviewed</button><span id="review-status" role="status">Saved in this browser</span><button class="quiet-button" data-print type="button">Print this page</button></div><nav class="pagination" aria-label="Page navigation"><a href="practice-project-15-word-occurrences.html"><span>Previous</span>Practice Project 15 - Word Occurrences</a><a href="pro-practice-project-2-hashtag-generator.html"><span>Next</span>Pro Practice - Project 2 - Hashtag Generator</a></nav></div></main><footer class="wrap footer"><span><strong>EduTools / Toolkit</strong><br>Built in education. Built for education.</span><span>Software Design and Development Project<br>BTEC National Computing · Unit 4</span></footer></body></html>
