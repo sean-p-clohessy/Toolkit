@@ -31,4 +31,12 @@ for (const file of ['os/index.html', 'sddp/index.html', 'itsupport/index.html'])
     await requireFile(path.slice(1));
   }
 }
+const config = await read('assets/js/config.js');
+for (const slug of ['smarttargets','progresstracking','ehcp','cpd','assessment','exambooker','evidence-please']) {
+  assert(config.includes('url: "/'+slug+'/"'), 'Catalogue must point to /'+slug+'/');
+  const entry = await read(slug+'/index.html');
+  assert(!/hits\.sh|data-visits|visits\.js/.test(entry), slug+' must not load a visit counter');
+  assert(entry.includes('https://edutools.uk/'+slug+'/'), slug+' canonical is missing');
+}
+await requireFile('cpd/data/opportunities.json');
 console.log('Pages artifact: privacy, feedback, 404, sitemap, catalogue and learner entrypoints passed');

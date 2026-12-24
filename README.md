@@ -32,6 +32,12 @@ The homepage has no analytics badge. /privacy/ explains hosting, browser storage
 
 Both deployment workflows check the assembled site before publishing. Riverside Service Desk is pinned to the tested source revision in the shared Pages action. Advance the pin deliberately after testing a Riverside release.
 
+## Public tool URLs
+
+The catalogue uses /smarttargets/, /progresstracking/, /ehcp/, /cpd/, /assessment/, /exambooker/ and /evidence-please/. The original repositories and GitHub Pages links remain available; browser storage does not move between domains. Opportunity Finder remains on its existing separate site.
+
+The shared Pages action uses scripts/stage-public-tools.mjs to fetch pinned public source revisions, test/build the apps, and publish only selected static output. Changes to a tool do not go live here until its pin is updated. CPD job data is separate from the tool code: choose the newest valid dataset from the upstream collector, the currently published mirror and the pinned snapshot. The Toolkit refresh workflow republishes it on its normal six-hour schedule.
+
 ## Custom domain
 
 The site uses **edutools.uk** as its custom domain. Configure the apex domain with the DNS records recommended by GitHub Pages, then enable **Enforce HTTPS** after DNS has propagated. The committed `CNAME` file keeps the domain attached to the deployment.

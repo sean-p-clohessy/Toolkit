@@ -31,6 +31,9 @@ runs:
         mkdir -p "$site/itsupport"
         git archive HEAD | tar -xf - -C "$site"
         cp -a .riverside-source/dist/. "$site/itsupport/"
+    - name: Stage pinned public tools
+      shell: bash
+      run: node scripts/stage-public-tools.mjs "$RUNNER_TEMP/toolkit-pages" "$RUNNER_TEMP/toolkit-tool-sources"
     - name: Check the assembled site
       shell: bash
       run: node scripts/check-pages.mjs "$RUNNER_TEMP/toolkit-pages"
