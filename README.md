@@ -28,7 +28,7 @@ The homepage reads this static JSON and displays a graceful empty state before t
 
 ## Privacy and release checks
 
-The homepage has no analytics badge. /privacy/ explains hosting, browser storage and third-party links. /feedback/ offers a public GitHub form and a private contact route.
+There is no public visit badge. Cloudflare Web Analytics is restricted to the homepage and the seven public tool entry pages. The shared analytics loader records no form input, honours browser privacy signals, and checks the visible opt-out choice before loading Cloudflare. The privacy page itself never loads the beacon. /privacy/ explains hosting, browser storage and third-party links. /feedback/ offers a public GitHub form and a private contact route.
 
 Both deployment workflows check the assembled site before publishing. Riverside Service Desk is pinned to the tested source revision in the shared Pages action. Advance the pin deliberately after testing a Riverside release.
 

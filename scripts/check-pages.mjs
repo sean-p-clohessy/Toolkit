@@ -11,6 +11,8 @@ assert(!/hits\.sh|data-visits|visits\.js/.test(front), 'Homepage must not load t
 assert.match(front, /href="\/privacy\/"/);
 assert.match(front, /href="\/feedback\/"/);
 assert.match(front, /edutools-coffee-notice-v1/);
+assert.match(front, /\/assets\/js\/analytics\.js/);
+await has('privacy/index.html', /data-analytics-off/);
 const catalogue = await read('assets/js/app.js');
 assert.match(catalogue, /aria-label="View change for /);
 await has('privacy/index.html', /GitHub Pages data collection/);
@@ -23,7 +25,7 @@ await has('sddp/index.html', /lessons\/week-1-lesson-content-2\.html/);
 await requireFile('sddp/lessons/week-1-lesson-content-2.html');
 for (const file of ['os/index.html', 'sddp/index.html', 'itsupport/index.html']) {
   const html = await read(file);
-  assert(!/data-coffee-note|hits\.sh/.test(html), file + ' must stay free of donation prompts and counters');
+  assert(!/data-coffee-note|hits\.sh|analytics\.js|cloudflareinsights/.test(html), file + ' must stay free of donation prompts and counters');
   const src = html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi);
   for (const [, url] of src) {
     if (/^(https?:)?\/\//.test(url)) continue;
@@ -37,6 +39,7 @@ for (const slug of ['smarttargets','progresstracking','ehcp','cpd','assessment',
   const entry = await read(slug+'/index.html');
   assert(!/hits\.sh|data-visits|visits\.js/.test(entry), slug+' must not load a visit counter');
   assert(entry.includes('https://edutools.uk/'+slug+'/'), slug+' canonical is missing');
+  assert.match(entry, /\/assets\/js\/analytics\.js/, slug+' analytics settings loader missing');
 }
 await requireFile('cpd/data/opportunities.json');
 console.log('Pages artifact: privacy, feedback, 404, sitemap, catalogue and learner entrypoints passed');
