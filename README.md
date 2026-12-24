@@ -24,13 +24,13 @@ The homepage reads this static JSON and displays a graceful empty state before t
 
 `.github/workflows/pages.yml` deploys the static site on each push to `main`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions** if it is not selected automatically.
 
-[Riverside Service Desk](https://edutools.uk/itsupport/) is built from the [Riverside repository](https://github.com/sean-p-clohessy/riverside-service-desk) with Vite base `/itsupport/`. Both Toolkit Pages workflows include it in the deployed site. After a Riverside change reaches `main`, run **Deploy GitHub Pages** to publish it immediately, or wait for the next scheduled feed refresh.
+[Riverside Service Desk](https://edutools.uk/itsupport/) is built from the [Riverside repository](https://github.com/sean-p-clohessy/riverside-service-desk) with Vite base `/itsupport/`. Both Toolkit Pages workflows include it in the deployed site. To publish a new Riverside version, update the verified revision in the shared Pages action.
 
-## Visit counter
+## Privacy and release checks
 
-The footer uses the same account-free Hits service as CPD Finder, with a separate counter for `edutools.uk`. `assets/js/visits.js` loads the badge once per page load on the published Toolkit domains only. Local previews do not count, and all supported domains use one shared total. Clicking the badge opens the public totals on Hits.
+The homepage has no analytics badge. /privacy/ explains hosting, browser storage and third-party links. /feedback/ offers a public GitHub form and a private contact route.
 
-The total is approximate, starts on 25 September 2026, and cannot recover previous traffic. Repeat loads may count again; caching, blocked requests and bots can affect accuracy. The image request goes to hits.sh with no referrer or visited-page query string. No account, API key or third-party JavaScript is required. If the image fails, the counter stays hidden. Do not poll the badge: each request can add a hit.
+Both deployment workflows check the assembled site before publishing. Riverside Service Desk is pinned to the tested source revision in the shared Pages action. Advance the pin deliberately after testing a Riverside release.
 
 ## Custom domain
 

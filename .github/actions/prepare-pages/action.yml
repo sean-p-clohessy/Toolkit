@@ -7,7 +7,8 @@ runs:
       uses: actions/checkout@v7
       with:
         repository: sean-p-clohessy/riverside-service-desk
-        ref: main
+        # Version verified by the previous successful Toolkit Pages deployment.
+        ref: 2fa23e7776a651a76ea42e80855f99e1a7cc588c
         path: .riverside-source
         persist-credentials: false
     - name: Install Node LTS for Riverside
@@ -30,6 +31,9 @@ runs:
         mkdir -p "$site/itsupport"
         git archive HEAD | tar -xf - -C "$site"
         cp -a .riverside-source/dist/. "$site/itsupport/"
+    - name: Check the assembled site
+      shell: bash
+      run: node scripts/check-pages.mjs "$RUNNER_TEMP/toolkit-pages"
     - uses: actions/configure-pages@v5
     - uses: actions/upload-pages-artifact@v3
       with:
