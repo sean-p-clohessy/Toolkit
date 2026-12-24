@@ -22,7 +22,18 @@
       buttons.querySelector('[data-analytics-on]').disabled=!canStore || browserProtects() || preference!=='off';
     }
   }
+  // An already-loaded beacon can report again as this page is hidden.
+  // Keep first-party tool requests working while blocking further cross-origin connections.
+  function stopLoadedBeacon(){
+    if(!enabled || document.querySelector('[data-analytics-stop-network]')) return;
+    const policy=document.createElement('meta');
+    policy.httpEquiv='Content-Security-Policy';
+    policy.content="connect-src 'self' blob:;";
+    policy.setAttribute('data-analytics-stop-network','');
+    document.head.append(policy);
+  }
   function set(value){
+    if(value==='off')stopLoadedBeacon();
     clearTimeout(timer);
     preference=value;
     try {
@@ -64,7 +75,7 @@
   };
   window.addEventListener('storage',event=>{
     if(event.key===key && event.newValue==='off'){
-      preference='off';clearTimeout(timer);
+      preference='off';clearTimeout(timer);stopLoadedBeacon();
       update();
     }
   });
