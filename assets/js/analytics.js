@@ -76,14 +76,38 @@
   const note=document.createElement('aside');
   note.className='toolkit-analytics-note';
   note.setAttribute('aria-label','Analytics choices');
-  note.innerHTML='<p>Toolkit uses Cloudflare to count page views and see how quickly public pages load. <a href="/privacy/#analytics">Privacy &amp; settings</a></p><button type="button">Turn off analytics</button>';
-  document.body.prepend(note);
-  note.querySelector('button').addEventListener('click',event=>{
+  note.innerHTML='<p>Toolkit uses Cloudflare to count page views and see how quickly public pages load. <a href="/privacy/#analytics">Privacy &amp; settings</a></p><div class="toolkit-analytics-actions"><button type="button" data-analytics-keep>That’s fine</button><button type="button" data-analytics-stop>Turn off analytics</button></div>';
+  const announcement=document.createElement('p');
+  announcement.className='toolkit-analytics-status';
+  announcement.setAttribute('role','status');
+  const spacer=document.createElement('div');
+  spacer.className='toolkit-analytics-spacer';
+  spacer.setAttribute('aria-hidden','true');
+  document.body.append(note,spacer,announcement);
+  const measure=()=>document.documentElement.style.setProperty('--toolkit-analytics-dock',Math.ceil(note.getBoundingClientRect().height)+'px');
+  const observer=typeof ResizeObserver==='function'?new ResizeObserver(measure):null;
+  observer?.observe(note);
+  measure();
+  let restoreFocus=null;
+  note.addEventListener('focusin',event=>{
+    if(event.relatedTarget && !note.contains(event.relatedTarget)) restoreFocus=event.relatedTarget;
+  });
+  function dismiss(message){
+    observer?.disconnect();
+    note.remove();
+    spacer.remove();
+    document.documentElement.style.removeProperty('--toolkit-analytics-dock');
+    if(restoreFocus?.isConnected) restoreFocus.focus({preventScroll:true});
+    announcement.textContent=message;
+  }
+  note.querySelector('[data-analytics-stop]').addEventListener('click',()=>{
     set('off');
-    note.querySelector('p').textContent=canStore?'Analytics is off in this browser.':'Analytics will not run on this page. Browser storage is unavailable.';
-    event.currentTarget.hidden=true;
-    note.tabIndex=-1;
-    note.focus({preventScroll:true});
+    dismiss(canStore?'Analytics is off in this browser.':'Analytics will not run on this page. Browser storage is unavailable.');
+  });
+  note.querySelector('[data-analytics-keep]').addEventListener('click',()=>{
+    set('on');
+    if(canStore)start();
+    dismiss(canStore?'Analytics stays on. You can turn it off in Privacy & settings.':'Analytics will not run because browser storage is unavailable.');
   });
   const waitUntilVisible=()=>{
     clearTimeout(timer);

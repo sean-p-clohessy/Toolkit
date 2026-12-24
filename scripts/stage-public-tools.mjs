@@ -105,12 +105,12 @@ for (const tool of tools) {
   if(tool.tracker==='cpd') await refreshCPD(dest);
   await replaceIn(entry,s=>s.replace(/<\/head>/i,'  <link rel="canonical" href="https://edutools.uk/'+tool.slug+'/">\n</head>'));
   // Only these allowlisted catalogue entries get the measurement loader.
-  await replaceIn(entry,s=>s.replace(/<\/head>/i,'  <link rel="stylesheet" href="/assets/css/analytics.css?v=1">\n</head>')
-    .replace(/<\/body>/i,'  <p class="toolkit-analytics-link"><a href="/privacy/#analytics">Privacy &amp; analytics settings</a></p>\n  <script defer src="/assets/js/analytics.js?v=1"></script>\n</body>'));
+  await replaceIn(entry,s=>s.replace(/<\/head>/i,'  <link rel="stylesheet" href="/assets/css/analytics.css?v=2">\n</head>')
+    .replace(/<\/body>/i,'  <p class="toolkit-analytics-link"><a href="/privacy/#analytics">Privacy &amp; analytics settings</a></p>\n  <script defer src="/assets/js/analytics.js?v=2"></script>\n</body>'));
   const html=await readFile(entry,'utf8');
   assert(!/hits\.sh|data-visits|visits\.js/.test(html),tool.slug+' must not load a visit counter');
   for (const [,url] of html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)=["']([^"']+)["']/gi)) {
-    if (/^(?:https?:)?\/\//i.test(url) || /^(?:data:|#)/.test(url) || /^\/assets\/(?:js\/analytics\.js|css\/analytics\.css)\?v=1$/.test(url)) continue;
+    if (/^(?:https?:)?\/\//i.test(url) || /^(?:data:|#)/.test(url) || /^\/assets\/(?:js\/analytics\.js|css\/analytics\.css)\?v=2$/.test(url)) continue;
     const p=new URL(url,'https://edutools.uk/'+tool.slug+'/').pathname;
     assert(p.startsWith('/'+tool.slug+'/'),tool.slug+' has an out-of-scope asset: '+url);
     assert((await stat(join(output,p))).isFile(),'Asset missing: '+p);
